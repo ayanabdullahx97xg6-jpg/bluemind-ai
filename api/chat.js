@@ -48,7 +48,7 @@ export default async function handler(req, res) {
 
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     const response = await ai.models.generateContent({
-      model: "gemini-1.5-flash",
+      model: "gemini-2.5-flash",
       contents: history,
       config: {
         systemInstruction:
@@ -81,7 +81,7 @@ export default async function handler(req, res) {
     }
 
     return res.status(500).json({
-      error: "Something went wrong while contacting Gemini. Please try again."
+      error: message || "Something went wrong while contacting Gemini. Please try again."
     });
   }
 }
