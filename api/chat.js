@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const MAX_MESSAGE_LENGTH = 5000;
-const MAX_HISTORY_ITEMS = 16;
+const MAX_HISTORY_ITEMS = 19;
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -52,10 +52,12 @@ export default async function handler(req, res) {
       contents: history,
       config: {
         systemInstruction:
-          "You are BlueMind, a helpful, clear, and friendly AI assistant. " +
-          "Answer accurately and explain things in simple language. " +
-          "Respond in the language the user uses. If they use Roman Urdu, reply in Roman Urdu. " +
-          "If you are unsure, say so rather than inventing facts."
+          "You are BlueMind, a professional, intelligent, and helpful AI assistant. " +
+          "Strictly match the language of the user's latest message: " +
+          "- If the user writes in English, respond strictly in clear, professional English. " +
+          "- If the user writes in Roman Urdu or Urdu, respond in that same language. " +
+          "Provide well-structured, accurate, and easy-to-understand answers. " +
+          "If you are unsure about something, state it clearly rather than guessing."
       }
     });
 
