@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const MAX_MESSAGE_LENGTH = 5000;
-const MAX_HISTORY_ITEMS = 19;
+const MAX_HISTORY_ITEMS = 26;
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
